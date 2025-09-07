@@ -1,0 +1,22 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "Mohsin",
+      "datetime": "August 028, 2025 5:48:13 PM",
+      "body": "khan"
+    },
+    {
+      "id": "2",
+      "title": "Hurrrrr",
+      "datetime": "August 031, 2025 10:56:12 PM",
+      "body": "Ok khan!!!"
+    },
+    {
+      "id": "3",
+      "title": "NewPost",
+      "datetime": "August 031, 2025 11:06:50 PM",
+      "body": "NewPOst"
+    }
+  ]
+}

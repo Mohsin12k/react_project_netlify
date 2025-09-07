@@ -1,0 +1,81 @@
+import { useEffect } from 'react';
+import { useParams, Link,  useNavigate } from 'react-router-dom';
+import {format} from 'date-fns';
+import { useStoreState, useStoreActions } from 'easy-peasy';
+
+const EditPost = () => {
+    const navigate = useNavigate();
+    const {id} = useParams();
+
+    const editTitle = useStoreState((state)=> state.editTitle);
+    const editBody = useStoreState((state)=> state.editBody);
+
+    const editPost = useStoreActions((actions)=> actions.editPost);
+    const setEditTitle = useStoreActions((actions)=> actions.setEditTitle);
+    const setEditBody = useStoreActions((actions)=> actions.setEditBody);
+
+    const getPostById = useStoreState((state)=> state.getPostById);
+    const post = getPostById(id);
+
+    useEffect(()=>{
+        if(post) {
+            setEditTitle(post.title);
+            setEditBody(post.body);
+        }
+    },[post, setEditBody, setEditTitle]);  
+
+
+    const handleEdit = (id)=>{
+
+      const datetime = format(new Date(), 'MMMM ddd, yyyy pp');
+      const updatedPost = {id, title:editTitle, datetime, body:editBody};
+
+      editPost(updatedPost);
+      navigate(`/post/${id}`);
+  }
+
+  return (
+
+    <main className='NewPost'>
+        { post && 
+            <>
+                <h2>Edit Post</h2>
+                <form className='newPostForm' onSubmit={(e)=>e.preventDefault()}>
+                    <label htmlFor="editTitle">Edit Title:</label>
+                    <input 
+                    type="text" 
+                    id='editTitle'
+                    placeholder='Edit Title'
+                    value={editTitle}
+                    onChange={(e)=>setEditTitle(e.target.value)}
+                    />
+
+                    <label htmlFor="editBody">Edit Body:</label>
+                    <textarea 
+                     id="editBody"
+                     placeholder='Edit Body'
+                     rows={5}
+                     value={editBody}
+                     onChange={(e)=>setEditBody(e.target.value)}
+                     />
+
+                      <button type='button' onClick={()=>handleEdit(post.id)}>
+                        Submit
+                      </button>
+                </form>
+            </>
+        }
+
+        {!post &&
+            <>
+                <h2>No Post to display</h2>
+                <p>Well, that's disappointing.</p>
+                <Link to={'/'}>
+                    <p>Visit To Out Homepage</p>
+                </Link>
+            </>
+        }
+    </main>
+  )}
+
+export default EditPost
